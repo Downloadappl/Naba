@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>إلى أختي نبأ 💖</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=El+Messiri:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --primary: #ff6699;
+            --secondary: #ffb3c6;
+            --dark-bg: #0d0006;
+            --text-light: #fff0f5;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            user-select: none;
+            /* تمنع تحديد النصوص */
+            -webkit-user-select: none;
+            -khtml-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            -webkit-touch-callout: none;
+            -webkit-tap-highlight-color: transparent !important;
+            /* تمنع الإضاءة الزرقاء/الرمادية للأزرار في الجوال */
+            outline: none !important;
+        }
+
+        body {
+            background: var(--dark-bg);
+            color: var(--text-light);
+            font-family: 'Cairo', sans-serif;
+            overflow: hidden;
+            /* لمنع التمرير */
+            position: relative;
+            height: 100vh;
+            width: 100vw;
+            touch-action: none;
+            /* منع التكبير باللمس */
+        }
+
+        img {
+            pointer-events: none;
+            /* تمنع الضغط أو سحب الصور */
+            user-drag: none;
+            -webkit-user-drag: none;
+        }
+
+        /* Ambient Background */
+        .bg-ambient {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 50% 50%, rgba(255, 51, 133, 0.15) 0%, transparent 80%);
+            z-index: -2;
+            transition: background 1.5s ease;
+        }
+
+        #particles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* Typography */
+        h1,
+        h2,
+        .amiri-text {
+            font-family: 'El Messiri', sans-serif;
+        }
+
+        h1 {
+            font-size: 2.8rem;
+            text-shadow: 0 0 20px rgba(255, 102, 153, 0.8);
+            line-height: 1.6;
+            margin-bottom: 20px;
+            color: #ffe6f0;
+        }
+
+        .highlight {
+            color: #ff3385;
+            text-shadow: 0 0 25px #ff3385;
+            font-size: 3.5rem;
+            display: block;
+            margin-top: 15px;
+        }
+
+        p.amiri-text {
+            font-size: 1.8rem;
+            line-height: 1.8;
+            color: #fff;
+            text-shadow: 0 0 15px rgba(255, 102, 153, 0.6);
+            margin: 25px 0;
+        }
+
+        /* Pages */
+        .pages-container {
+            position: relative;
+            width: 100%;
+            height: 100%;
+        }
+
+        .page {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transform: translateY(40px) scale(0.95);
+            filter: blur(15px);
+            transition: all 1s cubic-bezier(0.25, 1, 0.5, 1);
+            padding: 20px;
+            text-align: center;
+            z-index: 1;
+        }
+
+        .page.active {
+            opacity: 1;
+            pointer-events: auto;
+            transform: translateY(0) scale(1);
+            filter: blur(0);
+            z-index: 10;
+        }
+
+        .page.exit {
+            opacity: 0;
+            transform: translateY(-40px) scale(1.05);
+            filter: blur(15px);
+        }
+
+        /* 3 Surprises Per Page Framework */
+
+        /* Surprise 1: Image pops in dramatically */
+        .page .image-frame {
+            opacity: 0;
+            transform: scale(0.3) rotate(-15deg);
+            filter: brightness(0.5);
+            transition: all 1.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .page.active .image-frame {
+            opacity: 1;
+            transform: scale(1) rotate(0deg);
+            filter: brightness(1);
+            transition-delay: 0.5s;
+            /* تظهر الصورة بعد نصف ثانية */
+        }
+
+        /* Surprise 2: Text fades in with zoom after a while */
+        .page p.amiri-text,
+        .page h1 {
+            opacity: 0;
+            transform: scale(0.8) translateY(30px);
+            filter: blur(10px);
+            transition: all 1s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .page.active p.amiri-text,
+        .page.active h1 {
+            opacity: 1;
+            transform: scale(1) translateY(0);
+            filter: blur(0);
+            transition-delay: 2.2s;
+            /* يظهر النص بعد ثانيتين وربع */
+        }
+
+        .page .highlight {
+            opacity: 0;
+            transform: scale(0);
+            transition: all 1.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .page.active .highlight {
+            opacity: 1;
+            transform: scale(1);
+            transition-delay: 3s;
+            animation: textPulse 2s infinite alternate 4s;
+        }
+
+        @keyframes textPulse {
+            0% {
+                transform: scale(1);
+                text-shadow: 0 0 15px #ff3385;
+            }
+
+            100% {
+                transform: scale(1.05);
+                text-shadow: 0 0 40px #ff3385, 0 0 10px #fff;
+            }
+        }
+
+        /* Surprise 3: Button Appears after 5 seconds exactly */
+        .page .btn {
+            opacity: 0;
+            transform: scale(0);
+            pointer-events: none !important;
+            transition: all 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .page.active .btn.show-btn {
+            opacity: 1;
+            transform: scale(1);
+            pointer-events: auto !important;
+        }
+
+        .btn {
+            padding: 15px 45px;
+            font-size: 1.4rem;
+            font-family: 'Cairo', sans-serif;
+            font-weight: bold;
+            border: none;
+            border-radius: 40px;
+            cursor: default;
+            /* منع مؤشر الأصبع ليكون مخفي الملامح */
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .primary-btn {
+            background: linear-gradient(45deg, #ff3385, #ff99cc);
+            color: white;
+            box-shadow: 0 5px 25px rgba(255, 51, 133, 0.6);
+            /* animation starts after show-btn */
+        }
+
+        .show-btn.primary-btn {
+            animation: btnFloat 3s infinite ease-in-out alternate 1s;
+        }
+
+        @keyframes btnFloat {
+            0% {
+                transform: scale(1) translateY(0);
+                box-shadow: 0 5px 20px rgba(255, 51, 133, 0.5);
+            }
+
+            100% {
+                transform: scale(1.02) translateY(-5px);
+                box-shadow: 0 10px 40px rgba(255, 51, 133, 0.9);
+            }
+        }
+
+        /* Image Display */
+        .image-frame {
+            position: relative;
+            width: 280px;
+            height: 380px;
+            margin: 0 auto 20px;
+            border-radius: 20px;
+            padding: 8px;
+            background: linear-gradient(45deg, #ff3385, #ffd700, #ff99cc, #ff3385);
+            background-size: 300% 300%;
+            animation: gradientMove 4s ease infinite;
+            box-shadow: 0 0 50px rgba(255, 51, 133, 0.6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        @keyframes gradientMove {
+            0% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        .image-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 15px;
+            animation: imgFloat 4s ease-in-out infinite alternate;
+        }
+
+        @keyframes imgFloat {
+            0% {
+                transform: translateY(0px) scale(1);
+            }
+
+            100% {
+                transform: translateY(-8px) scale(1.03);
+            }
+        }
+
+        /* Long text container */
+        #finalText {
+            opacity: 0;
+            transform: scale(0.85);
+            transition: all 1.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .page.active #finalText {
+            opacity: 1;
+            transform: scale(1);
+            transition-delay: 0.5s;
+        }
+
+        .long-text-container {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(25px);
+            border: 2px solid rgba(255, 102, 153, 0.5);
+            border-radius: 30px;
+            padding: 35px 25px;
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.7), inset 0 0 30px rgba(255, 51, 133, 0.3);
+            max-width: 650px;
+            width: 90%;
+            max-height: 85vh;
+            overflow-y: auto;
+            text-align: center;
+            line-height: 2.2;
+            color: #fff;
+            text-shadow: 0 0 8px rgba(255, 204, 224, 0.6);
+        }
+
+        .final-p {
+            margin-bottom: 20px;
+            font-size: 1.35rem;
+            font-family: 'El Messiri', sans-serif;
+            opacity: 0;
+            transform: translateY(20px) scale(0.95);
+            filter: blur(10px);
+            transition: all 1.5s ease-out;
+        }
+
+        .show-final-p {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+            filter: blur(0);
+        }
+
+        .long-text-container::-webkit-scrollbar {
+            width: 5px;
+        }
+
+        .long-text-container::-webkit-scrollbar-thumb {
+            background: rgba(255, 51, 133, 0.8);
+            border-radius: 10px;
+        }
+
+        /* Sparkles for the end */
+        .sparkle,
+        .floating-heart {
+            position: absolute;
+            pointer-events: none;
+        }
+
+        .sparkle {
+            background: white;
+            border-radius: 50%;
+            box-shadow: 0 0 15px #fff, 0 0 30px #ffb3c6;
+            animation: sparkleAnim 2s infinite ease-in-out;
+        }
+
+        @keyframes sparkleAnim {
+
+            0%,
+            100% {
+                transform: scale(0);
+                opacity: 0;
+            }
+
+            50% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .floating-heart {
+            animation: floatHeart linear forwards;
+        }
+
+        @keyframes floatHeart {
+            0% {
+                transform: translateY(0) scale(0.5) rotate(0deg);
+                opacity: 0;
+            }
+
+            20% {
+                opacity: 0.9;
+            }
+
+            80% {
+                opacity: 0.9;
+            }
+
+            100% {
+                transform: translateY(-110vh) scale(1.5) rotate(45deg);
+                opacity: 0;
+            }
+        }
+
+        /* Loading Screen */
+        #loading {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: var(--dark-bg);
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 1s ease;
+        }
+
+        .heart-loader {
+            font-size: 5rem;
+            text-shadow: 0 0 40px #ff3385;
+            animation: heartbeat 1s infinite alternate;
+        }
+
+        @keyframes heartbeat {
+            0% {
+                transform: scale(0.9);
+            }
+
+            100% {
+                transform: scale(1.2);
+                text-shadow: 0 0 80px #ff3385;
+            }
+        }
+
+        .loading-text {
+            margin-top: 25px;
+            font-size: 1.6rem;
+            color: #ff99cc;
+            font-family: 'El Messiri', sans-serif;
+            animation: pulseOpacity 1.5s infinite;
+        }
+
+        @keyframes pulseOpacity {
+            0% {
+                opacity: 0.5;
+            }
+
+            50% {
+                opacity: 1;
+            }
+
+            100% {
+                opacity: 0.5;
+            }
+        }
+
+        audio {
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+    <audio id="bgMusic" loop>
+        <source src="https://ar-hosting.pages.dev/1780302887156.m4a" type="audio/mp4">
+    </audio>
+
+    <!-- Backgrounds -->
+    <div class="bg-ambient"></div>
+    <canvas id="particles"></canvas>
+
+    <!-- Loading Screen -->
+    <div id="loading">
+        <div class="heart-loader">🤍</div>
+        <div class="loading-text">جاري تحضير السحر...</div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="pages-container">
+
+        <!-- Page 1 (Intro) -->
+        <section class="page" id="page0">
+            <h1>الى القريبة من روحي... <br><span class="highlight">اختي نبأ 🤍</span></h1>
+            <button class="btn primary-btn" onclick="startExperience()">اضغطِ ✨</button>
+        </section>
+
+        <!-- Page 2 -->
+        <section class="page" id="page1">
+            <div class="image-frame"><img src="https://ar-hosting.pages.dev/1780302339423.jpg" alt="pic"></div>
+            <p class="amiri-text">حضنها؟ انأ هحضنها 🤍</p>
+            <button class="btn primary-btn" onclick="nextPage()">التالي 🌸</button>
+        </section>
+
+        <!-- Page 3 -->
+        <section class="page" id="page2">
+            <div class="image-frame"><img src="https://ar-hosting.pages.dev/1780302347710.jpg" alt="pic"></div>
+            <p class="amiri-text">مشاكلها؟ مشاكلي 🤍</p>
+            <button class="btn primary-btn" onclick="nextPage()">التالي 🌸</button>
+        </section>
+
+        <!-- Page 4 -->
+        <section class="page" id="page3">
+            <div class="image-frame"><img src="https://ar-hosting.pages.dev/1780302338509.jpg" alt="pic"></div>
+            <p class="amiri-text">قلبها ؟ انا هحميه 🤍</p>
+            <button class="btn primary-btn" onclick="nextPage()">التالي 🌸</button>
+        </section>
+
+        <!-- Page 5 -->
+        <section class="page" id="page4">
+            <div class="image-frame"><img src="https://ar-hosting.pages.dev/1780302337709.jpg" alt="pic"></div>
+            <p class="amiri-text">حبي لها ؟ عمره مايخلص 🤍</p>
+            <button class="btn primary-btn" onclick="nextPage()">التالي 🌸</button>
+        </section>
+
+        <!-- Page 6 -->
+        <section class="page" id="page5">
+            <div class="image-frame"><img src="https://ar-hosting.pages.dev/1780302340222.jpg" alt="pic"></div>
+            <p class="amiri-text">ايديها؟ انأ همسكها 🤍</p>
+            <button class="btn primary-btn" onclick="nextPage()">التالي 🌸</button>
+        </section>
+
+        <!-- Page 7 -->
+        <section class="page" id="page6">
+            <div class="image-frame"><img src="https://ar-hosting.pages.dev/1780302341024.jpg" alt="pic"></div>
+            <p class="amiri-text">ضحكتها؟ أنا هخليها تضحك 🤍</p>
+            <button class="btn primary-btn" onclick="nextPage()">التالي 🌸</button>
+        </section>
+
+        <!-- Page 8 -->
+        <section class="page" id="page7">
+            <div class="image-frame"><img src="https://ar-hosting.pages.dev/1780302345161.jpg" alt="pic"></div>
+            <p class="amiri-text">اسرارها؟ اخبيها 🤍</p>
+            <button class="btn primary-btn" onclick="nextPage()">التالي 🌸</button>
+        </section>
+
+        <!-- Page 9 -->
+        <section class="page" id="page8">
+            <div class="image-frame"><img src="https://ar-hosting.pages.dev/1780302346860.jpg" alt="pic"></div>
+            <p class="amiri-text">أحلامها؟ هساعدها تحققها 🤍</p>
+            <button class="btn primary-btn" onclick="nextPage()">التالي 🌸</button>
+        </section>
+
+        <!-- Page 10 -->
+        <section class="page" id="page9">
+            <div class="image-frame"><img src="https://ar-hosting.pages.dev/1780302345992.jpg" alt="pic"></div>
+            <p class="amiri-text">عيـونها ؟ انا بعشقها 🤍</p>
+            <button class="btn primary-btn" onclick="nextPage()">تتويج الرحلة 👑</button>
+        </section>
+
+        <!-- Page 11 (Final) -->
+        <section class="page" id="page10">
+            <div class="long-text-container" id="finalText">
+                <p class="final-p">أختي الغالية، ما أعرف شلون أوصف مكانتج بقلبي، لأن مهما أحچي وأكتب يبقى الكلام أقل من
+                    اللي أريد أوصله. أنتي مو بس أخت، أنتي روحي الثانية وصديقتي وسندي بهالدنيا. بكل موقف صعب مريت بي،
+                    جنتِ موجودة، وبكل فرحة فرحتها جنتِ أول وحدة أحب أشاركها وياج.</p>
+                <p class="final-p">أحب ضحكتج، أحب طيبة قلبج، أحب طريقة اهتمامج بالناس حتى وانتي مرات تنسين نفسج. وجودج
+                    بحياتي نعمة كبيرة أحمد الله عليها بكل يوم. إذا ضجت الدنيا بوجهي، مجرد أحچي وياج أحس كلشي يهون، وإذا
+                    فرحت أحس فرحتي ما تكمل إلا من أشوفج فرحانة وياي.</p>
+                <p class="final-p">يمكن مرات ما أعبر أو ما أكول كل اللي بداخلي، بس صدگيني أحبج حب ما ينوصف. أدعي لج من
+                    كل قلبي بالسعادة والراحة والتوفيق، وأدعي الله يحفظج ويبعد عنج كل حزن وهم، ويرزقج الأيام الحلوة اللي
+                    تستاهليها. ما أتخيل حياتي بدونج، لأنج جزء من ذكرياتي وأيامي وكل الأشياء الجميلة اللي مريت بيها.</p>
+                <p class="final-p">شكراً لأنج أختي، وشكراً على كل مرة وقفتي بصفّي، وعلى كل نصيحة وكل كلمة حلوة وكل موقف
+                    ما نسيتيني بيه. الله لا يحرمني منج أبد، ويخليج إلي عمر طويل بالصحة والعافية، وأبقى أشوف ضحكتج الحلوة
+                    منورة حياتنا. أحبج هواية، أكثر مما تتصورين، وأكثر مما يكدر يوصفه أي كلام. 🤍✨</p>
+            </div>
+            <!-- Interactive Hearts/Stars container for final page -->
+            <div id="finalEffects"
+                style="position: absolute; top:0; left:0; width: 100%; height: 100%; pointer-events: none; z-index: -1;">
+            </div>
+        </section>
+
+    </div>
+
+    <!-- Scripts -->
+    <script>
+        let currentPageIndex = 0;
+        const pages = Array.from(document.querySelectorAll('.page'));
+        const bgMusic = document.getElementById('bgMusic');
+
+        function startExperience() {
+            bgMusic.volume = 0.5;
+            bgMusic.play().catch(e => console.log("Audio play prevented:", e));
+            nextPage();
+        }
+
+        function showPage(index) {
+            pages.forEach((p, i) => {
+                if (i === index) {
+                    p.classList.remove('exit');
+                    p.classList.add('active');
+                    onPageEnter(i);
+                } else if (i < index) {
+                    p.classList.remove('active');
+                    p.classList.add('exit');
+                } else {
+                    p.classList.remove('active', 'exit');
+                }
+            });
+
+            // Dynamic Background Hue Shift - Darker and more romantic
+            const hue = 320 + (index * 8);
+            document.querySelector('.bg-ambient').style.background = `radial-gradient(circle at 50% 50%, hsla(${hue}, 80%, 30%, 0.3) 0%, hsla(${hue - 30}, 100%, 3%, 1) 90%)`;
+        }
+
+        function nextPage() {
+            if (currentPageIndex < pages.length - 1) {
+                currentPageIndex++;
+                showPage(currentPageIndex);
+            }
+        }
+
+        // --- Particles & Fireworks System ---
+        const canvas = document.getElementById('particles');
+        const ctx = canvas.getContext('2d');
+        let particlesArray = [];
+        let explosions = [];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        // 1. Ambient Particles
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 2 + 0.5;
+                this.speedX = (Math.random() - 0.5) * 0.4;
+                this.speedY = (Math.random() - 0.5) * 0.4;
+                this.color = Math.random() > 0.5 ? 'rgba(255, 102, 153, 0.5)' : 'rgba(255, 255, 255, 0.3)';
+            }
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+                if (this.x < 0 || this.x > canvas.width || this.y < 0 || this.y > canvas.height) {
+                    this.x = Math.random() * canvas.width;
+                    this.y = Math.random() * canvas.height;
+                }
+            }
+            draw() {
+                ctx.fillStyle = this.color;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+        for (let i = 0; i < 60; i++) particlesArray.push(new Particle());
+
+        // 2. Firework Particles
+        class ExplosionParticle {
+            constructor(x, y, color) {
+                this.x = x; this.y = y;
+                this.angle = Math.random() * Math.PI * 2;
+                this.speed = Math.random() * 12 + 3;
+                this.friction = 0.94;
+                this.gravity = 0.1;
+                this.alpha = 1;
+                this.decay = Math.random() * 0.02 + 0.015;
+                this.color = color;
+                this.size = Math.random() * 4 + 2;
+            }
+            update() {
+                this.speed *= this.friction;
+                this.x += Math.cos(this.angle) * this.speed;
+                this.y += Math.sin(this.angle) * this.speed + this.gravity;
+                this.alpha -= this.decay;
+            }
+            draw() {
+                ctx.globalAlpha = this.alpha;
+                ctx.fillStyle = this.color;
+                ctx.shadowBlur = 10;
+                ctx.shadowColor = this.color;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.globalAlpha = 1;
+                ctx.shadowBlur = 0; // reset
+            }
+        }
+
+        function firework(x, y) {
+            const colors = ['#ff3385', '#ff99cc', '#ffd700', '#ffffff', '#00ffff'];
+            const pCount = window.innerWidth < 600 ? 50 : 80;
+            for (let i = 0; i < pCount; i++) {
+                explosions.push(new ExplosionParticle(x, y, colors[Math.floor(Math.random() * colors.length)]));
+            }
+        }
+
+        function createSparklesAroundElement(el) {
+            const rect = el.getBoundingClientRect();
+            firework(rect.left + rect.width / 2, rect.top + rect.height / 2);
+        }
+
+        function animateCanvas() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            // Draw ambient
+            particlesArray.forEach(p => { p.update(); p.draw(); });
+
+            // Draw explosions
+            for (let i = explosions.length - 1; i >= 0; i--) {
+                let p = explosions[i];
+                p.update();
+                p.draw();
+                if (p.alpha <= 0) {
+                    explosions.splice(i, 1);
+                }
+            }
+            requestAnimationFrame(animateCanvas);
+        }
+        animateCanvas();
+
+        // --- Page Events & Intervals ---
+        let heartsInterval;
+        let finalEffectInterval;
+        let fireworksInterval;
+        let buttonTimeout;
+
+        function onPageEnter(index) {
+            clearInterval(heartsInterval);
+            clearInterval(finalEffectInterval);
+            clearInterval(fireworksInterval);
+            clearTimeout(buttonTimeout);
+
+            // Surprise 3: Show button slowly after EXACTLY 5000ms
+            const btn = pages[index].querySelector('.btn');
+            if (btn) {
+                btn.classList.remove('show-btn');
+                buttonTimeout = setTimeout(() => {
+                    btn.classList.add('show-btn');
+                    // Huge surprise: Fireworks explode from the button position when it arrives!
+                    setTimeout(() => createSparklesAroundElement(btn), 300);
+                }, 5000);
+            }
+
+            // Continuous hearts on pages
+            if (index <= pages.length - 1) {
+                const container = pages[index];
+                spawnHearts(container, 1500);
+            }
+
+            // *** FINAL PAGE STRONG SURPRISES ***
+            if (index === pages.length - 1) {
+                const finalContainer = document.getElementById('finalEffects');
+                finalContainer.innerHTML = '';
+
+                // Staggered paragraph reveal with fireworks burst on every paragraph
+                const paragraphs = pages[index].querySelectorAll('.final-p');
+                paragraphs.forEach((p, i) => {
+                    p.classList.remove('show-final-p');
+                    setTimeout(() => {
+                        p.classList.add('show-final-p');
+                        createSparklesAroundElement(p);
+                    }, 1500 + (i * 3500)); // Every 3.5 seconds a new text reveals!
+                });
+
+                // Random glowing super hearts and stars shower
+                finalEffectInterval = setInterval(() => {
+                    const el = document.createElement('div');
+                    el.className = Math.random() > 0.4 ? 'floating-heart' : 'sparkle';
+
+                    if (el.className === 'floating-heart') {
+                        el.innerHTML = ['🤍', '✨', '🌸', '💖'][Math.floor(Math.random() * 4)];
+                        el.style.fontSize = Math.random() * 25 + 20 + 'px';
+                        el.style.left = Math.random() * 100 + '%';
+                        el.style.animationDuration = Math.random() * 3 + 3 + 's';
+                        el.style.textShadow = '0 0 20px #ff3385';
+                    } else {
+                        el.style.width = Math.random() * 8 + 4 + 'px';
+                        el.style.height = el.style.width;
+                        el.style.left = Math.random() * 100 + '%';
+                        el.style.top = Math.random() * 100 + '%';
+                        el.style.animationDuration = Math.random() * 2 + 1 + 's';
+                    }
+
+                    finalContainer.appendChild(el);
+                    setTimeout(() => el.remove(), 6000);
+                }, 250);
+
+                // Giant Random Background Firework show
+                fireworksInterval = setInterval(() => {
+                    firework(Math.random() * window.innerWidth, Math.random() * window.innerHeight * 0.5 + 50);
+                }, 2000);
+            }
+        }
+
+        function spawnHearts(container, freq) {
+            for (let i = 0; i < 3; i++) createHeart(container);
+            heartsInterval = setInterval(() => createHeart(container), freq);
+        }
+
+        function createHeart(container) {
+            const heart = document.createElement('div');
+            heart.className = 'floating-heart';
+            heart.innerHTML = ['🤍', '🌸', '💖'][Math.floor(Math.random() * 3)];
+            heart.style.left = Math.random() * 90 + 5 + '%';
+            const duration = Math.random() * 4 + 4;
+            heart.style.animationDuration = duration + 's';
+            heart.style.fontSize = Math.random() * 15 + 18 + 'px';
+            container.appendChild(heart);
+            setTimeout(() => heart.remove(), duration * 1000);
+        }
+
+        // Init - hide loader
+        window.onload = () => {
+            setTimeout(() => {
+                const loader = document.getElementById('loading');
+                loader.style.opacity = '0';
+                setTimeout(() => {
+                    loader.style.display = 'none';
+                    showPage(0); // Setup first page precisely
+                }, 1000);
+            }, 3000);
+        };
+    </script>
+</body>
+
+</html>
